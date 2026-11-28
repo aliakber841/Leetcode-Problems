@@ -1,3 +1,30 @@
+#Floyd-Warshall
+class Solution(object):
+    def networkDelayTime(self, times, n, k):
+        distance=[]
+        for i in range(n+1):
+            distance.append([])
+            for j in range(n+1):
+                distance[i].append(float('inf'))
+            distance[i][i]=0
+
+        for u,v,w in times:
+            distance[u][v]=w
+
+        for mid in range(1,n+1):
+            for i in range(1,n+1):
+                for j in range(1,n+1):
+                    if distance[i][mid]+distance[mid][j]<distance[i][j]:
+                        distance[i][j]=distance[i][mid]+distance[mid][j]
+
+        answer=0
+        for i in range(1,n+1):
+            if distance[k][i]==float('inf'):
+                return -1
+            if distance[k][i]>answer:
+                answer=distance[k][i]
+        return answer
+
 import heapq
 class Solution(object):
     def networkDelayTime(self, times, n, k):
